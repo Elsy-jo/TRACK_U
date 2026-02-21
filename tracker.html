@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Analyzer - Daily Task Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-light: #f9fafb;
+            --card-bg: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a2847 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            animation: slideDown 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .main {
+            padding: 0;
+        }
+
+        .date-display {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 12px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .task-input-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .task-input-section h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .task-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .emoji-select {
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+        }
+
+        .emoji-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-add {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .tasks-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .task-counter {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            background: #f3f4f6;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .task-checkbox {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .task-item:hover .task-checkbox {
+            border-color: var(--primary);
+        }
+
+        .task-checkbox.checked {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: var(--primary);
+            color: white;
+            animation: checkBounce 0.5s ease;
+        }
+
+        @keyframes checkBounce {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .task-emoji {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .task-name {
+            flex: 1;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .task-item.completed .task-name {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .task-delete {
+            padding: 6px 10px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .task-delete:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .empty-message {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        .stats-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.6s ease;
+            width: 0%;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+        }
+
+        .separator {
+            height: 1px;
+            background: var(--border);
+            margin: 30px 0;
+        }
+
+        .analysis-section {
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .analysis-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .trend-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .trend-indicator {
+            font-size: 48px;
+            animation: trendPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes trendPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .trend-content {
+            flex: 1;
+        }
+
+        .trend-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .trend-message {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .weekly-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-mini {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-mini .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .stat-mini .value {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .chart-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 6px;
+            height: 120px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--border);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            min-height: 20px;
+            cursor: pointer;
+        }
+
+        .chart-bar.low {
+            background: linear-gradient(180deg, #fca5a5, #fecaca);
+        }
+
+        .chart-bar.medium {
+            background: linear-gradient(180deg, #fcd34d, #fde68a);
+        }
+
+        .chart-bar.high {
+            background: linear-gradient(180deg, var(--primary), #c4b5fd);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .chart-bar-label {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .insights-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--warning);
+        }
+
+        .insights-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .insights-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .insight-item {
+            font-size: 14px;
+            color: var(--text-primary);
+            padding: 10px 12px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            line-height: 1.5;
+        }
+
+        .alert-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--success);
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .alert-box.improving {
+            border-top-color: var(--success);
+        }
+
+        .alert-box.declining {
+            border-top-color: var(--warning);
+        }
+
+        .alert-box.stable {
+            border-top-color: var(--primary);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        .btn-reset {
+            padding: 12px 28px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-reset:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+            }
+
+            .header {
+                padding: 30px 16px 24px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .task-input,
+            .emoji-select,
+            .btn-add {
+                width: 100%;
+            }
+
+            .stat-value {
+                font-size: 28px;
+            }
+
+            .weekly-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .trend-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📋 Task Analyzer</h1>
+            <p>Track daily tasks and analyze your weekly progress</p>
+        </header>
+
+        <main class="main">
+            <div class="date-display">
+                <p id="todayDate">Today: February 21, 2026</p>
+            </div>
+
+            <section class="task-input-section">
+                <h2>Add Task for Today</h2>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Enter your task (e.g., Drink 8 glasses of water)"
+                        class="task-input"
+                    >
+                    <select id="taskEmoji" class="emoji-select">
+                        <option value="💧">💧 Water</option>
+                        <option value="🏃">🏃 Exercise</option>
+                        <option value="📖">📖 Reading</option>
+                        <option value="🧘">🧘 Meditation</option>
+                        <option value="💪">💪 Workout</option>
+                        <option value="🍎">🍎 Healthy Eating</option>
+                        <option value="✍️">✍️ Writing</option>
+                        <option value="⭐">⭐ Other</option>
+                    </select>
+                    <button class="btn-add" id="addTaskBtn">Add Task</button>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>Today's Tasks</h2>
+                    <span class="task-counter" id="taskCounter">0/0</span>
+                </div>
+                <div class="tasks-list" id="tasksList"></div>
+            </section>
+
+            <section class="stats-section">
+                <div class="stat-card">
+                    <p class="stat-label">Today's Progress</p>
+                    <p class="stat-value" id="todayProgress">0%</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="separator"></div>
+
+            <section class="analysis-section">
+                <h2>📊 Weekly Analysis</h2>
+                
+                <div class="trend-card">
+                    <div class="trend-indicator" id="trendIcon">📈</div>
+                    <div class="trend-content">
+                        <p class="trend-label">This Week's Trend</p>
+                        <p class="trend-message" id="trendMessage">Track your tasks to see analysis...</p>
+                    </div>
+                </div>
+
+                <div class="weekly-stats">
+                    <div class="stat-mini">
+                        <p class="label">Average</p>
+                        <p class="value" id="weekAvg">0%</p>
+                    </div>
+                    <div class="stat-mini">
+                        <p class="label">Best Day</p>
+                        <p class="value" id="bestDay">—</p>
+                    </div>
+                    <div class="stat-mini">
+                        <p class="label">Consistency</p>
+                        <p class="value" id="consistency">0/7</p>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <p class="chart-label">Daily Progress (Last 7 Days)</p>
+                    <div class="chart-bars" id="chartBars"></div>
+                </div>
+
+                <div class="insights-box">
+                    <h3>💡 Key Insights</h3>
+                    <div class="insights-list" id="insightsList"></div>
+                </div>
+
+                <div class="alert-box" id="analysisAlert"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <button class="btn-reset" id="resetBtn">🔄 Clear All Data</button>
+        </footer>
+    </div>
+
+    <script>
+        const app = {
+            tasks: [],
+            currentDate: new Date().toISOString().split('T')[0],
+            
+            init() {
+                this.loadData();
+                this.setupEventListeners();
+                this.updateCurrentDate();
+                this.render();
+            },
+
+            setupEventListeners() {
+                document.getElementById('addTaskBtn').addEventListener('click', () => this.addTask());
+                document.getElementById('taskInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.addTask();
+                });
+                document.getElementById('resetBtn').addEventListener('click', () => this.resetData());
+            },
+
+            loadData() {
+                const saved = localStorage.getItem('task_analyzer_data');
+                if (saved) {
+                    this.tasks = JSON.parse(saved);
+                }
+            },
+
+            saveData() {
+                localStorage.setItem('task_analyzer_data', JSON.stringify(this.tasks));
+            },
+
+            updateCurrentDate() {
+                const today = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const dateStr = today.toLocaleDateString('en-US', options);
+                document.getElementById('todayDate').textContent = `Today: ${dateStr}`;
+            },
+
+            addTask() {
+                const input = document.getElementById('taskInput');
+                const emoji = document.getElementById('taskEmoji');
+                const taskName = input.value.trim();
+
+                if (!taskName) {
+                    alert('Please enter a task name');
+                    return;
+                }
+
+                const task = {
+                    id: Date.now(),
+                    name: taskName,
+                    emoji: emoji.value,
+                    date: this.currentDate,
+                    completed: false,
+                    completedTime: null
+                };
+
+                this.tasks.push(task);
+                this.saveData();
+                this.render();
+
+                input.value = '';
+                emoji.value = '⭐';
+                input.focus();
+            },
+
+            toggleTask(taskId) {
+                const task = this.tasks.find(t => t.id === taskId);
+                if (task) {
+                    task.completed = !task.completed;
+                    task.completedTime = task.completed ? new Date().toLocaleTimeString() : null;
+                    this.saveData();
+                    this.render();
+                }
+            },
+
+            deleteTask(taskId) {
+                this.tasks = this.tasks.filter(t => t.id !== taskId);
+                this.saveData();
+                this.render();
+            },
+
+            render() {
+                this.renderTodaysTasks();
+                this.renderTodaysProgress();
+                this.renderWeeklyAnalysis();
+            },
+
+            renderTodaysTasks() {
+                const tasksList = document.getElementById('tasksList');
+                const todaysTasks = this.tasks.filter(t => t.date === this.currentDate);
+
+                tasksList.innerHTML = '';
+
+                if (todaysTasks.length === 0) {
+                    tasksList.innerHTML = '<p class="empty-message">No tasks for today. Add one to get started! ✨</p>';
+                } else {
+                    todaysTasks.forEach(task => {
+                        const item = document.createElement('div');
+                        item.className = `task-item ${task.completed ? 'completed' : ''}`;
+
+                        item.innerHTML = `
+                            <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="app.toggleTask(${task.id})">
+                                ${task.completed ? '✔' : ''}
+                            </div>
+                            <span class="task-emoji">${task.emoji}</span>
+                            <span class="task-name">${task.name}</span>
+                            <button class="task-delete" onclick="app.deleteTask(${task.id})">Delete</button>
+                        `;
+
+                        tasksList.appendChild(item);
+                    });
+                }
+
+                const completed = todaysTasks.filter(t => t.completed).length;
+                document.getElementById('taskCounter').textContent = `${completed}/${todaysTasks.length}`;
+            },
+
+            renderTodaysProgress() {
+                const todaysTasks = this.tasks.filter(t => t.date === this.currentDate);
+
+                if (todaysTasks.length === 0) {
+                    document.getElementById('todayProgress').textContent = '0%';
+                    document.getElementById('progressFill').style.width = '0%';
+                } else {
+                    const completed = todaysTasks.filter(t => t.completed).length;
+                    const percentage = Math.round((completed / todaysTasks.length) * 100);
+                    document.getElementById('todayProgress').textContent = `${percentage}%`;
+                    document.getElementById('progressFill').style.width = `${percentage}%`;
+                }
+            },
+
+            renderWeeklyAnalysis() {
+                const weekData = this.getWeeklyData();
+                
+                if (weekData.totalTasks === 0) {
+                    document.getElementById('trendMessage').textContent = 'Add tasks to see weekly analysis...';
+                    document.getElementById('weekAvg').textContent = '0%';
+                    document.getElementById('bestDay').textContent = '—';
+                    document.getElementById('consistency').textContent = '0/7';
+                    document.getElementById('chartBars').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">No data yet</p>';
+                    document.getElementById('insightsList').innerHTML = '';
+                    return;
+                }
+
+                const trend = this.analyzeTrend(weekData);
+                
+                document.getElementById('trendIcon').textContent = trend.emoji;
+                document.getElementById('trendMessage').textContent = trend.message;
+                document.getElementById('weekAvg').textContent = `${weekData.avgPercentage}%`;
+                document.getElementById('bestDay').textContent = weekData.bestDay;
+                document.getElementById('consistency').textContent = `${weekData.consistentDays}/7`;
+
+                this.renderChartBars(weekData.dailyPercentages);
+                this.renderInsights(weekData, trend);
+
+                const alertBox = document.getElementById('analysisAlert');
+                alertBox.className = `alert-box ${trend.type}`;
+                alertBox.textContent = trend.alert;
+            },
+
+            getWeeklyData() {
+                const dailyData = {};
+                const today = new Date(this.currentDate);
+
+                for (let i = 6; i >= 0; i--) {
+                    const date = new Date(today);
+                    date.setDate(date.getDate() - i);
+                    const dateStr = date.toISOString().split('T')[0];
+
+                    const dayTasks = this.tasks.filter(t => t.date === dateStr);
+                    const completed = dayTasks.filter(t => t.completed).length;
+                    const total = dayTasks.length;
+                    const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+                    dailyData[dateStr] = {
+                        date: dateStr,
+                        dayName: this.getDayName(date),
+                        percentage: percentage,
+                        completed: completed,
+                        total: total
+                    };
+                }
+
+                const percentages = Object.values(dailyData).map(d => d.percentage);
+                const avgPercentage = Math.round(percentages.reduce((a, b) => a + b, 0) / 7);
+                const bestDataPoint = Object.values(dailyData).reduce((best, d) => d.percentage > best.percentage ? d : best);
+                const consistentDays = percentages.filter(p => p >= 50).length;
+
+                return {
+                    dailyData: dailyData,
+                    dailyPercentages: percentages,
+                    avgPercentage: avgPercentage,
+                    bestDay: bestDataPoint.dayName,
+                    consistentDays: consistentDays,
+                    totalTasks: this.tasks.length,
+                    totalCompleted: this.tasks.filter(t => t.completed).length
+                };
+            },
+
+            getDayName(date) {
+                const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                return names[date.getDay()];
+            },
+
+            analyzeTrend(weekData) {
+                const percentages = weekData.dailyPercentages;
+                const earlyWeek = (percentages[0] + percentages[1] + percentages[2]) / 3;
+                const lateWeek = (percentages[4] + percentages[5] + percentages[6]) / 3;
+
+                let trend = {
+                    emoji: '→',
+                    type: 'stable',
+                    message: 'You maintained steady progress this week. Consistency is the key to lasting change! 🔑',
+                    alert: '✨ Great! You stayed consistent throughout the week.'
+                };
+
+                if (lateWeek > earlyWeek + 10) {
+                    trend = {
+                        emoji: '📈',
+                        type: 'improving',
+                        message: `You're on an upward streak! Your consistency improved from ${Math.round(earlyWeek)}% to ${Math.round(lateWeek)}%. Keep the momentum going! 🌱`,
+                        alert: '✨ Great! You improved your consistency this week - keep it up!'
+                    };
+                } else if (lateWeek < earlyWeek - 10) {
+                    trend = {
+                        emoji: '📉',
+                        type: 'declining',
+                        message: `Your pace slowed this week from ${Math.round(earlyWeek)}% to ${Math.round(lateWeek)}%. That's okay! Every setback is a setup for a comeback. 💜`,
+                        alert: '📢 Your consistency dipped this week. Remember, awareness is the first step to improvement!'
+                    };
+                }
+
+                return trend;
+            },
+
+            renderChartBars(percentages) {
+                const container = document.getElementById('chartBars');
+                container.innerHTML = '';
+
+                const dayLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+                percentages.forEach((percentage, index) => {
+                    const bar = document.createElement('div');
+                    bar.className = `chart-bar ${percentage < 40 ? 'low' : percentage < 70 ? 'medium' : 'high'}`;
+                    bar.style.height = `${Math.max(20, percentage * 1.2)}px`;
+                    bar.title = `${dayLabels[index]}: ${percentage}%`;
+
+                    const label = document.createElement('div');
+                    label.className = 'chart-bar-label';
+                    label.textContent = dayLabels[index];
+                    bar.appendChild(label);
+
+                    container.appendChild(bar);
+                });
+            },
+
+            renderInsights(weekData, trend) {
+                const container = document.getElementById('insightsList');
+                container.innerHTML = '';
+
+                const insights = [];
+
+                if (trend.type === 'improving') {
+                    insights.push('🌱 Your daily habits are becoming stronger! Growth shows dedication.');
+                    insights.push(`📈 Progress trend: Improved from early week to late week!`);
+                } else if (trend.type === 'declining') {
+                    insights.push('💜 Small steps forward still matter. Every day is a fresh start.');
+                    insights.push('🔄 Try recreating your best day\'s routine this coming week.');
+                } else {
+                    insights.push('🎯 Consistency beats intensity every time!');
+                    insights.push('🚀 Consider adding one more challenge next week to level up.');
+                }
+
+                if (weekData.avgPercentage >= 80) {
+                    insights.push('⭐ Outstanding! You\'re in excellence territory.');
+                } else if (weekData.avgPercentage >= 60) {
+                    insights.push('✨ Solid progress! You\'re building great habits.');
+                } else if (weekData.avgPercentage >= 40) {
+                    insights.push('🌱 You\'re learning and growing. Keep showing up!');
+                } else {
+                    insights.push('💪 Every journey starts somewhere. Start small, stay consistent.');
+                }
+
+                insights.push(`🏆 Your best day was ${weekData.bestDay} - what made it special?`);
+
+                if (weekData.consistentDays >= 6) {
+                    insights.push('🔥 Amazing consistency! You\'re crushing your goals!');
+                } else if (weekData.consistentDays >= 4) {
+                    insights.push('💪 Good consistency! Keep up the momentum!');
+                } else if (weekData.consistentDays >= 2) {
+                    insights.push('🌱 Building consistency one day at a time!');
+                }
+
+                insights.forEach(insight => {
+                    const item = document.createElement('div');
+                    item.className = 'insight-item';
+                    item.textContent = insight;
+                    container.appendChild(item);
+                });
+            },
+
+            resetData() {
+                if (confirm('🚨 Are you sure? This will delete ALL your task data permanently.')) {
+                    this.tasks = [];
+                    this.saveData();
+                    this.render();
+                    alert('✓ All data has been cleared. Start fresh! 🌱');
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>

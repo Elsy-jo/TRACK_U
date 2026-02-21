@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRACK_U - Daily Flow Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="app-title">TRACK_U</h1>
+            <p class="app-subtitle">Daily Flow</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Screen / Dashboard -->
+            <section id="home" class="screen active">
+                <!-- Motivational Quote Banner -->
+                <div class="quote-banner">
+                    <p id="dailyQuote">Every show up counts. You're building something great. 🌱</p>
+                </div>
+
+                <!-- Quick Stats Dashboard -->
+                <div class="dashboard-grid">
+                    <!-- Streak Card -->
+                    <div class="stat-card premium-card">
+                        <div class="card-icon">🔥</div>
+                        <div class="card-content">
+                            <p class="card-label">Current Streak</p>
+                            <p class="card-value" id="dashboardStreak">0</p>
+                            <p class="card-subtext" id="streakMessage">Start your journey 🌱</p>
+                        </div>
+                        <div class="card-decoration"></div>
+                    </div>
+
+                    <!-- Progress Card -->
+                    <div class="stat-card premium-card">
+                        <div class="card-icon">✅</div>
+                        <div class="card-content">
+                            <p class="card-label">Today's Progress</p>
+                            <p class="card-value"><span id="dashboardCompleted">0</span>/<span id="dashboardTotal">0</span></p>
+                            <div class="mini-progress-bar">
+                                <div class="mini-progress-fill" id="miniProgress"></div>
+                            </div>
+                        </div>
+                        <div class="card-decoration"></div>
+                    </div>
+
+                    <!-- Mood Card -->
+                    <div class="stat-card premium-card">
+                        <div class="card-icon" id="moodIcon">😊</div>
+                        <div class="card-content">
+                            <p class="card-label">How are you?</p>
+                            <p class="card-value" id="moodLabel">Pick a mood</p>
+                        </div>
+                        <div class="card-decoration"></div>
+                    </div>
+
+                    <!-- Total Completed Card -->
+                    <div class="stat-card premium-card">
+                        <div class="card-icon">⭐</div>
+                        <div class="card-content">
+                            <p class="card-label">Total Completed</p>
+                            <p class="card-value" id="totalCompleted">0</p>
+                        </div>
+                        <div class="card-decoration"></div>
+                    </div>
+                </div>
+
+                <!-- Mood Check-In Section -->
+                <div class="mood-check-section">
+                    <h3>How did today feel?</h3>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="5" title="Excellent">😄</button>
+                        <button class="mood-btn" data-mood="4" title="Good">🙂</button>
+                        <button class="mood-btn" data-mood="3" title="Okay">😐</button>
+                        <button class="mood-btn" data-mood="2" title="Tired">😕</button>
+                        <button class="mood-btn" data-mood="1" title="Rough">😞</button>
+                    </div>
+                </div>
+
+                <!-- Daily Tasks Bar Section -->
+                <div class="daily-tasks-section">
+                    <div class="section-header">
+                        <h3>Daily Tasks</h3>
+                        <span class="section-badge" id="tasksBadge">0/5</span>
+                    </div>
+                    <div class="tasks-bar" id="tasksBar">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                    <button class="add-task-btn" id="addTaskBtn">+ Add Daily Task</button>
+                </div>
+
+                <!-- Today's Habits Section -->
+                <div class="habits-section">
+                    <div class="section-header">
+                        <h3>Today's Habits</h3>
+                        <span class="section-badge" id="habitsBadge">0 left</span>
+                    </div>
+                    <div class="habits-list" id="habitsList"></div>
+                    <button class="add-habit-btn" id="addHabitBtn">+ Add New Habit</button>
+                </div>
+            </section>
+
+            <!-- Progress Screen -->
+            <section id="progress" class="screen">
+                <div class="progress-header">
+                    <h2>Your Progress</h2>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-info">
+                        <p class="progress-label">Today's Completion</p>
+                        <p class="progress-stats"><span id="completedCount">0</span> / <span id="totalCount">0</span> habits</p>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p class="progress-percentage" id="progressPercentage">0%</p>
+                </div>
+
+                <div class="top-habits">
+                    <h3>Top Habits This Week</h3>
+                    <div id="topHabitsContainer"></div>
+                </div>
+            </section>
+
+            <!-- Weekly Analytics Screen -->
+            <section id="weekly" class="screen">
+                <div class="weekly-header">
+                    <h2>Weekly Reflection</h2>
+                </div>
+
+                <!-- Weekend Analysis Section -->
+                <div class="weekend-analysis" id="weekendAnalysis">
+                    <div class="analysis-card">
+                        <div class="analysis-header">
+                            <h3>📊 This Week's Analysis</h3>
+                            <span class="week-label" id="weekLabel">Feb 17 - Feb 23</span>
+                        </div>
+
+                        <!-- Trend Display -->
+                        <div class="trend-container">
+                            <div class="trend-box">
+                                <div class="trend-indicator" id="trendIndicator">↑</div>
+                                <p class="trend-message" id="trendMessage">Analyzing your progress...</p>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Stats -->
+                        <div class="analysis-stats">
+                            <div class="stat">
+                                <p class="stat-label">Average Completion</p>
+                                <p class="stat-value" id="avgCompletion">0%</p>
+                            </div>
+                            <div class="stat">
+                                <p class="stat-label">Best Day</p>
+                                <p class="stat-value" id="bestDay">—</p>
+                            </div>
+                            <div class="stat">
+                                <p class="stat-label">Consistency</p>
+                                <p class="stat-value" id="consistency">—</p>
+                            </div>
+                        </div>
+
+                        <!-- Daily Completion Bars -->
+                        <div class="daily-bars-container">
+                            <p class="bars-label">Daily Progress</p>
+                            <div class="daily-bars" id="dailyBars"></div>
+                        </div>
+
+                        <!-- Self Reflection -->
+                        <div class="reflection-section">
+                            <label for="reflectionText">💭 What helped you this week?</label>
+                            <textarea id="reflectionText" placeholder="Share your thoughts... (optional)"></textarea>
+                            <button class="save-reflection-btn" id="saveReflectionBtn">Save Reflection</button>
+                        </div>
+
+                        <!-- Key Insights -->
+                        <div class="insights-section">
+                            <h3>🌱 Key Insights</h3>
+                            <div class="insights-list" id="insightsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-grid" id="weekGrid"></div>
+            </section>
+
+            <!-- Profile Screen -->
+            <section id="profile" class="screen">
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle" id="avatarDisplay">👤</div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <input type="text" id="profileName" class="profile-name" placeholder="Your Name" maxlength="20">
+                        <p class="profile-goal">Be consistent, not perfect</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <p class="stat-label">Current Streak</p>
+                        <p class="stat-value" id="profileStreak">0 🔥</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Total Completed</p>
+                        <p class="stat-value" id="profileTotal">0 ⭐</p>
+                    </div>
+                </div>
+
+                <div class="theme-settings">
+                    <h3>Theme</h3>
+                    <div class="theme-buttons">
+                        <button class="theme-btn active" data-theme="dark">Dark</button>
+                        <button class="theme-btn" data-theme="light">Light</button>
+                        <button class="theme-btn" data-theme="purple">Purple</button>
+                    </div>
+                </div>
+
+                <div class="reset-section">
+                    <button class="reset-btn" id="resetBtn">Clear All Data</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-screen="home" title="Home">🏠</button>
+            <button class="nav-btn" data-screen="progress" title="Progress">📊</button>
+            <button class="nav-btn" data-screen="weekly" title="Weekly">📅</button>
+            <button class="nav-btn" data-screen="profile" title="Profile">👤</button>
+        </nav>
+    </div>
+
+    <!-- Modal for adding/editing habits -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Habit</h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <form id="habitForm">
+                <input type="text" id="habitInput" placeholder="Habit name (e.g., Drink water)" required>
+                <select id="habitIcon">
+                    <option value="💧">💧 Water</option>
+                    <option value="📖">📖 Reading</option>
+                    <option value="🏃">🏃 Exercise</option>
+                    <option value="🧘">🧘 Meditation</option>
+                    <option value="💪">💪 Strength</option>
+                    <option value="🌅">🌅 Morning</option>
+                    <option value="😴">😴 Sleep</option>
+                    <option value="✍️">✍️ Writing</option>
+                </select>
+                <button type="submit" class="modal-submit">Save Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding daily tasks -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskModalTitle">Add Daily Task</h2>
+                <button class="modal-close" id="taskModalClose">✕</button>
+            </div>
+            <form id="taskForm">
+                <input type="text" id="taskInput" placeholder="What's your task for today?" required>
+                <select id="taskIcon">
+                    <option value="⭐">⭐ General</option>
+                    <option value="💧">💧 Water</option>
+                    <option value="🏃">🏃 Exercise</option>
+                    <option value="📖">📖 Reading</option>
+                    <option value="🧘">🧘 Meditation</option>
+                    <option value="💪">💪 Workout</option>
+                    <option value="🍎">🍎 Healthy Eating</option>
+                    <option value="✍️">✍️ Writing</option>
+                </select>
+                <button type="submit" class="modal-submit">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Analyzer - Daily Task Tracker</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Task Analyzer</h1>
+            <p>Track daily tasks and analyze your weekly progress</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Today's Date -->
+            <div class="date-display">
+                <p id="todayDate">Today: February 21, 2026</p>
+            </div>
+
+            <!-- Task Input Section -->
+            <section class="task-input-section">
+                <h2>Add Task for Today</h2>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Enter your task (e.g., Drink 8 glasses of water)"
+                        class="task-input"
+                    >
+                    <select id="taskEmoji" class="emoji-select">
+                        <option value="💧">💧 Water</option>
+                        <option value="🏃">🏃 Exercise</option>
+                        <option value="📖">📖 Reading</option>
+                        <option value="🧘">🧘 Meditation</option>
+                        <option value="💪">💪 Workout</option>
+                        <option value="🍎">🍎 Healthy Eating</option>
+                        <option value="✍️">✍️ Writing</option>
+                        <option value="⭐">⭐ Other</option>
+                    </select>
+                    <button class="btn-add" id="addTaskBtn">Add Task</button>
+                </div>
+            </section>
+
+            <!-- Today's Tasks -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>Today's Tasks</h2>
+                    <span class="task-counter" id="taskCounter">0/0</span>
+                </div>
+                <div class="tasks-list" id="tasksList"></div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <p class="stat-label">Today's Progress</p>
+                    <p class="stat-value" id="todayProgress">0%</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Weekly Analysis Section -->
+            <section class="analysis-section">
+                <h2>📊 Weekly Analysis</h2>
+                
+                <!-- Trend Card -->
+                <div class="trend-card">
+                    <div class="trend-indicator" id="trendIcon">📈</div>
+                    <div class="trend-content">
+                        <p class="trend-label">This Week's Trend</p>
+                        <p class="trend-message" id="trendMessage">Track your tasks to see analysis...</p>
+                    </div>
+                </div>
+
+                <!-- Weekly Stats -->
+                <div class="weekly-stats">
+                    <div class="stat-mini">
+                        <p class="label">Average</p>
+                        <p class="value" id="weekAvg">0%</p>
+                    </div>
+                    <div class="stat-mini">
+                        <p class="label">Best Day</p>
+                        <p class="value" id="bestDay">—</p>
+                    </div>
+                    <div class="stat-mini">
+                        <p class="label">Consistency</p>
+                        <p class="value" id="consistency">0/7</p>
+                    </div>
+                </div>
+
+                <!-- Daily Bars Chart -->
+                <div class="chart-section">
+                    <p class="chart-label">Daily Progress (Last 7 Days)</p>
+                    <div class="chart-bars" id="chartBars"></div>
+                </div>
+
+                <!-- Insights -->
+                <div class="insights-box">
+                    <h3>💡 Key Insights</h3>
+                    <div class="insights-list" id="insightsList"></div>
+                </div>
+
+                <!-- Improvement/Deterioration Alert -->
+                <div class="alert-box" id="analysisAlert"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <button class="btn-reset" id="resetBtn">🔄 Clear All Data</button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
